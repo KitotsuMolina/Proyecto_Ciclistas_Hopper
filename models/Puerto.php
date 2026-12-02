@@ -67,7 +67,7 @@ class Puerto extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getDorsal0()
+    public function getCiclista()
     {
         return $this->hasOne(Ciclista::class, ['dorsal' => 'dorsal']);
     }
@@ -77,7 +77,7 @@ class Puerto extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getNumetapa0()
+    public function getEtapa()
     {
         return $this->hasOne(Etapa::class, ['numetapa' => 'numetapa']);
     }

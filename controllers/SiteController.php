@@ -72,13 +72,26 @@ class SiteController extends Controller
     }
 
     /**
-     * Displays homepage.
+     * Portada de la aplicación con los indicadores generales de la Vuelta.
+     *
+     * Mecanismo: DAO.
+     * Operaciones: proyección y funciones de agregación (COUNT y SUM)
+     * resueltas con subconsultas escalares en una única consulta.
      *
      * @return string
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $sql = 'SELECT
+                    (SELECT COUNT(*) FROM ciclista) AS ciclistas,
+                    (SELECT COUNT(*) FROM equipo)   AS equipos,
+                    (SELECT COUNT(*) FROM etapa)    AS etapas,
+                    (SELECT COUNT(*) FROM puerto)   AS puertos,
+                    (SELECT COALESCE(SUM(kms), 0) FROM etapa) AS kilometros';
+
+        $indicadores = Yii::$app->db->createCommand($sql)->queryOne();
+
+        return $this->render('index', ['indicadores' => $indicadores]);
     }
 
     /**

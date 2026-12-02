@@ -60,7 +60,7 @@ class Lleva extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getCódigo0()
+    public function getMaillot()
     {
         return $this->hasOne(Maillot::class, ['código' => 'código']);
     }
@@ -70,7 +70,7 @@ class Lleva extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getDorsal0()
+    public function getCiclista()
     {
         return $this->hasOne(Ciclista::class, ['dorsal' => 'dorsal']);
     }
@@ -80,7 +80,7 @@ class Lleva extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getNumetapa0()
+    public function getEtapa()
     {
         return $this->hasOne(Etapa::class, ['numetapa' => 'numetapa']);
     }

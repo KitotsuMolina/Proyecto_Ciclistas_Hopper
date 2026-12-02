@@ -83,7 +83,7 @@ class Ciclista extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getNomequipo0()
+    public function getEquipo()
     {
         return $this->hasOne(Equipo::class, ['nomequipo' => 'nomequipo']);
     }

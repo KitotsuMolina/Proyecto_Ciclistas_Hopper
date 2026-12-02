@@ -64,7 +64,7 @@ class Etapa extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getCódigos()
+    public function getMaillots()
     {
         return $this->hasMany(Maillot::class, ['código' => 'código'])->viaTable('lleva', ['numetapa' => 'numetapa']);
     }
@@ -74,7 +74,7 @@ class Etapa extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getDorsal0()
+    public function getCiclista()
     {
         return $this->hasOne(Ciclista::class, ['dorsal' => 'dorsal']);
     }

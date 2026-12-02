@@ -70,7 +70,7 @@ class Maillot extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getNumetapas()
+    public function getEtapas()
     {
         return $this->hasMany(Etapa::class, ['numetapa' => 'numetapa'])->viaTable('lleva', ['código' => 'código']);
     }
